@@ -5,7 +5,12 @@ export type NavGroup = CollapsibleNavGroup;
 export type NavEntry = CollapsibleNavItem;
 
 const item = (to: string, label: string, end = false): NavEntry => ({ to, label, end });
-const group = (id: string, label: string, items: NavEntry[]): NavGroup => ({ id, label, items });
+const group = (id: string, label: string, items: NavEntry[], flat = false): NavGroup => ({
+  id,
+  label,
+  items,
+  flat,
+});
 
 /** Every destination across all groups, in menu order. */
 export const navItems = (groups: NavGroup[]): NavEntry[] => groups.flatMap((g) => g.items);
@@ -23,48 +28,52 @@ export function navFor(role: Role): NavGroup[] {
   switch (role) {
     case 'ADMIN':
       return [
-        group('run', 'Run the event', [
-          item('', 'Overview', true),
+        group('command-centre', 'Command Centre', [item('', 'Command Centre', true)], true),
+        group('event-config', 'Event Configuration', [
+          item('setup', 'Event Setup'),
+          item('rounds', 'Rounds & Deadlines'),
+          item('structure', 'Tracks & Problems'),
+          item('guidebook', 'Guidebook'),
+        ]),
+        group('people-teams', 'People & Teams', [
+          item('people', 'People Directory'),
           item('participants', 'Participants'),
           item('teams', 'Teams'),
-          item('submissions', 'Submissions'),
-          item('people', 'People'),
-          item('applications', 'Application review'),
+          item('applications', 'Applications'),
+          item('access', 'Access & Matching'),
           item('helpdesk', 'Helpdesk'),
-          item('exceptions', 'Exception requests'),
-          item('communications', 'Targeted messages'),
-          item('engagement', 'Team engagement'),
+          item('exceptions', 'Exception Requests'),
         ]),
-        group('judging', 'Judging and results', [
-          item('advancement', 'Round shortlists'),
-          item('calibration', 'Judge calibration'),
-          item('integrity', 'Project review'),
-          item('briefing', 'Judge briefing & glossary'),
+        group('judging-eval', 'Judging & Evaluation', [
+          item('submissions', 'Submissions'),
+          item('judging', 'Judging Workflows'),
           item('rubric', 'Rubric'),
-          item('judging', 'Judging'),
+          item('calibration', 'Judge Calibration'),
+          item('integrity', 'Project Review'),
+          item('advancement', 'Round Shortlists'),
           item('results', 'Results'),
         ]),
-        group('event-day', 'Event day', [
-          item('tasks', 'Staff tasks'),
+        group('live-ops', 'Live Operations', [
+          item('tasks', 'Staff Tasks'),
           item('checkin', 'Check-in'),
-          item('issues', 'Issues'),
+          item('issues', 'Issues & Requests'),
+          item('engagement', 'Team Engagement'),
+          item('sandbox', 'Practice Workspace'),
         ]),
-        group('setup', 'Set up', [
-          item('sandbox', 'Practice workspace'),
-          item('access', 'Access and matching'),
-          item('setup', 'Setup'),
-          item('rounds', 'Rounds and deadlines'),
-          item('structure', 'Tracks and problems'),
-          item('guidebook', 'Guidebook'),
+        group('communication', 'Communication', [
           item('announcements', 'Announcements'),
-          item('integrations', 'Integrations'),
+          item('communications', 'Targeted Messages'),
+          item('briefing', 'Judge Briefing'),
         ]),
-        group('after', 'After the event', [
-          item('report', 'Impact report'),
+        group('reports-records', 'Reports & Records', [
+          item('report', 'Impact Reporting'),
           item('feedback', 'Feedback'),
           item('certificates', 'Certificates'),
+          item('audit', 'Audit History'),
         ]),
-        group('records', 'Records', [item('audit', 'Audit history')]),
+        group('integrations-settings', 'Integrations & Settings', [
+          item('integrations', 'Connected Services'),
+        ]),
       ];
     case 'PARTICIPANT':
       return [

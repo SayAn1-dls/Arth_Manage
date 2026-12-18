@@ -87,12 +87,14 @@ describe('role navigation', () => {
 
   it('admin groups match the documented sections', () => {
     expect(navFor('ADMIN').map((g) => g.label)).toEqual([
-      'Run the event',
-      'Judging and results',
-      'Event day',
-      'Set up',
-      'After the event',
-      'Records',
+      'Command Centre',
+      'Event Configuration',
+      'People & Teams',
+      'Judging & Evaluation',
+      'Live Operations',
+      'Communication',
+      'Reports & Records',
+      'Integrations & Settings',
     ]);
   });
 
@@ -116,12 +118,14 @@ describe('role navigation', () => {
 
   it('finds the group of the active section, including nested routes', () => {
     const admin = navFor('ADMIN');
-    expect(activeGroupId(admin, '')).toBe('run');
-    expect(activeGroupId(admin, 'advancement')).toBe('judging');
-    expect(activeGroupId(admin, 'checkin')).toBe('event-day');
-    expect(activeGroupId(admin, 'guidebook')).toBe('setup');
-    expect(activeGroupId(admin, 'certificates')).toBe('after');
-    expect(activeGroupId(admin, 'audit')).toBe('records');
+    expect(activeGroupId(admin, '')).toBe('command-centre');
+    expect(activeGroupId(admin, 'advancement')).toBe('judging-eval');
+    expect(activeGroupId(admin, 'checkin')).toBe('live-ops');
+    expect(activeGroupId(admin, 'guidebook')).toBe('event-config');
+    expect(activeGroupId(admin, 'announcements')).toBe('communication');
+    expect(activeGroupId(admin, 'certificates')).toBe('reports-records');
+    expect(activeGroupId(admin, 'audit')).toBe('reports-records');
+    expect(activeGroupId(admin, 'integrations')).toBe('integrations-settings');
     expect(activeGroupId(admin, 'unknown')).toBeNull();
     expect(activeGroupId(navFor('JUDGE'), 'judge')).toBe('judging');
     expect(activeGroupId(navFor('STAFF'), 'issues')).toBe('operations');

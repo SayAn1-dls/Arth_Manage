@@ -49,13 +49,14 @@ beforeEach(() => window.localStorage.clear());
 describe('CollapsibleNav', () => {
   it('opens only the group holding the current page and marks the page', () => {
     renderAt('/events/e1/checkin');
-    expect(heading('Event day')).toHaveAttribute('aria-expanded', 'true');
+    expect(heading('Live Operations')).toHaveAttribute('aria-expanded', 'true');
     for (const other of [
-      'Run the event',
-      'Judging and results',
-      'Set up',
-      'After the event',
-      'Records',
+      'Event Configuration',
+      'People & Teams',
+      'Judging & Evaluation',
+      'Communication',
+      'Reports & Records',
+      'Integrations & Settings',
     ])
       expect(heading(other)).toHaveAttribute('aria-expanded', 'false');
     expect(screen.getByRole('link', { name: 'Check-in' })).toHaveAttribute('aria-current', 'page');
@@ -72,16 +73,16 @@ describe('CollapsibleNav', () => {
   it('expands and collapses with the mouse and with the keyboard', async () => {
     const user = userEvent.setup();
     renderAt('/events/e1');
-    await user.click(heading('Set up'));
+    await user.click(heading('Event Configuration'));
     expect(screen.getByRole('link', { name: 'Guidebook' })).toBeVisible();
-    await user.click(heading('Set up'));
+    await user.click(heading('Event Configuration'));
     expect(screen.queryByRole('link', { name: 'Guidebook' })).not.toBeInTheDocument();
 
-    heading('Records').focus();
+    heading('Reports & Records').focus();
     await user.keyboard('{Enter}');
-    expect(screen.getByRole('link', { name: 'Audit history' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Audit History' })).toBeVisible();
     await user.keyboard(' ');
-    expect(screen.queryByRole('link', { name: 'Audit history' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Audit History' })).not.toBeInTheDocument();
   });
 
   it('keeps collapsed links out of the tab order', async () => {
@@ -99,23 +100,23 @@ describe('CollapsibleNav', () => {
 
   it('moving to another page in a collapsed-by-user group reveals it again', async () => {
     const user = userEvent.setup();
-    renderAt('/events/e1');
-    await user.click(heading('Run the event'));
-    expect(heading('Run the event')).toHaveAttribute('aria-expanded', 'false');
-    await user.click(heading('Set up'));
+    renderAt('/events/e1/people');
+    await user.click(heading('People & Teams'));
+    expect(heading('People & Teams')).toHaveAttribute('aria-expanded', 'false');
+    await user.click(heading('Event Configuration'));
     await user.click(screen.getByRole('link', { name: 'Guidebook' }));
     expect(screen.getByRole('link', { name: 'Guidebook' })).toHaveAttribute('aria-current', 'page');
-    await user.click(heading('Set up')); // user collapses the active group
+    await user.click(heading('Event Configuration')); // user collapses the active group
     expect(screen.queryByRole('link', { name: 'Guidebook' })).not.toBeInTheDocument();
-    await user.click(heading('Set up'));
-    await user.click(screen.getByRole('link', { name: 'Setup' }));
-    expect(heading('Set up')).toHaveAttribute('aria-expanded', 'true');
+    await user.click(heading('Event Configuration'));
+    await user.click(screen.getByRole('link', { name: 'Event Setup' }));
+    expect(heading('Event Configuration')).toHaveAttribute('aria-expanded', 'true');
   });
 
   it('follows browser back and forward across groups', async () => {
     const user = userEvent.setup();
     renderAt('/events/e1/teams');
-    await user.click(heading('Judging and results'));
+    await user.click(heading('Judging & Evaluation'));
     await user.click(screen.getByRole('link', { name: 'Rubric' }));
     expect(screen.getByRole('link', { name: 'Rubric' })).toHaveAttribute('aria-current', 'page');
     await user.click(screen.getByText('history-back'));
@@ -126,33 +127,33 @@ describe('CollapsibleNav', () => {
 
   it('remembers manual choices across a reload, scoped to role and event', async () => {
     const user = userEvent.setup();
-    const first = renderAt('/events/e1');
-    await user.click(heading('Records'));
+    const first = renderAt('/events/e1/people');
+    await user.click(heading('Reports & Records'));
     expect(JSON.parse(window.localStorage.getItem(navStorageKey('ADMIN:e1'))!)).toEqual({
-      records: true,
+      'reports-records': true,
     });
     first.unmount();
 
-    renderAt('/events/e1'); // "refresh"
-    expect(heading('Records')).toHaveAttribute('aria-expanded', 'true');
-    expect(heading('Run the event')).toHaveAttribute('aria-expanded', 'true'); // current page
-    expect(heading('Set up')).toHaveAttribute('aria-expanded', 'false');
+    renderAt('/events/e1/people'); // "refresh"
+    expect(heading('Reports & Records')).toHaveAttribute('aria-expanded', 'true');
+    expect(heading('People & Teams')).toHaveAttribute('aria-expanded', 'true'); // current page
+    expect(heading('Event Configuration')).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('does not leak preferences to another event or role', async () => {
     const user = userEvent.setup();
     const first = renderAt('/events/e1');
-    await user.click(heading('Records'));
+    await user.click(heading('Reports & Records'));
     first.unmount();
     renderAt('/events/e2');
-    expect(heading('Records')).toHaveAttribute('aria-expanded', 'false');
+    expect(heading('Reports & Records')).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('ignores malformed or outdated stored state', () => {
     window.localStorage.setItem(navStorageKey('ADMIN:e1'), '{not json');
-    renderAt('/events/e1');
-    expect(heading('Run the event')).toHaveAttribute('aria-expanded', 'true');
-    expect(heading('Records')).toHaveAttribute('aria-expanded', 'false');
+    renderAt('/events/e1/people');
+    expect(heading('People & Teams')).toHaveAttribute('aria-expanded', 'true');
+    expect(heading('Reports & Records')).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('renders role-specific groups for participants, judges and staff', () => {
@@ -197,7 +198,7 @@ describe('small-screen menu', () => {
     const user = userEvent.setup();
     renderAt('/events/e1/checkin');
     await user.click(toggle());
-    await user.click(screen.getByRole('link', { name: 'Staff tasks' }));
+    await user.click(screen.getByRole('link', { name: 'Staff Tasks' }));
     expect(toggle()).toHaveAttribute('aria-expanded', 'false');
   });
 });

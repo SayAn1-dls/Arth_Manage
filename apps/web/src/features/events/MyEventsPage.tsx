@@ -1,9 +1,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
+import { Calendar, Plus } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { formatDate, ROLE_LABEL } from '../../lib/format.js';
 import { Alert, Badge, Card, EmptyState, Skeleton } from '../../ui/index.js';
-import { Plus } from 'lucide-react';
 
 const statusTone = {
   DRAFT: 'info',
@@ -38,8 +38,8 @@ export function MyEventsPage() {
       <div className="mt-6">
         {events.isPending && (
           <div className="grid gap-4 sm:grid-cols-2">
-            <Skeleton className="h-32" />
-            <Skeleton className="h-32" />
+            <Skeleton className="h-36" />
+            <Skeleton className="h-36" />
           </div>
         )}
         {events.isError && (
@@ -54,20 +54,26 @@ export function MyEventsPage() {
           </EmptyState>
         )}
         {events.data && events.data.length > 0 && (
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-5 sm:grid-cols-2">
             {events.data.map((e) => (
               <li key={e.eventId}>
-                <Card footerLabel={ROLE_LABEL[e.role]} className="h-full">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge tone={statusTone[e.status]}>{statusLabel[e.status]}</Badge>
-                  </div>
-                  <h2 className="mt-3 text-xl">
-                    <Link to={`/events/${e.eventId}`}>{e.name}</Link>
-                  </h2>
-                  <p className="mt-1 text-sm">
-                    {formatDate(e.startsAt, e.timeZone)} to {formatDate(e.endsAt, e.timeZone)}
-                  </p>
-                </Card>
+                <Link
+                  to={`/events/${e.eventId}`}
+                  className="block h-full rounded-card border border-line no-underline transition-colors hover:border-ember focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  <Card footerLabel={ROLE_LABEL[e.role]} className="h-full">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Badge tone={statusTone[e.status]}>{statusLabel[e.status]}</Badge>
+                    </div>
+                    <h2 className="mt-3 text-xl font-bold text-ink">{e.name}</h2>
+                    <p className="mt-1.5 flex items-center gap-1.5 text-sm text-graphite">
+                      <Calendar aria-hidden className="size-4 shrink-0" />
+                      <span>
+                        {formatDate(e.startsAt, e.timeZone)} to {formatDate(e.endsAt, e.timeZone)}
+                      </span>
+                    </p>
+                  </Card>
+                </Link>
               </li>
             ))}
           </ul>
