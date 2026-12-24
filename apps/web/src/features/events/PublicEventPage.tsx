@@ -146,7 +146,7 @@ export function PublicEventPage() {
 }
 
 const actionCls =
-  'inline-flex min-h-11 items-center rounded-pill border border-ember bg-ember px-5 py-2 font-bold text-ink no-underline hover:brightness-95';
+  'inline-flex min-h-11 items-center rounded-pill border border-ember bg-ember px-5 py-2 font-bold text-on-ember no-underline hover:brightness-95';
 
 /** Register / Go to my team / Registration closed, chosen from the visitor's real state (PRD FR-050). */
 function PrimaryAction({

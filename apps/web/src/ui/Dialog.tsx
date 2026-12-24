@@ -30,7 +30,7 @@ export function Dialog({ open, title, onClose, children, actions }: DialogProps)
       aria-labelledby={titleId}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-card bg-white p-0 text-graphite shadow-card backdrop:bg-graphite/50"
+      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-card bg-white p-0 text-graphite shadow-card backdrop:bg-black/70 backdrop:backdrop-blur-sm"
     >
       <div className="flex items-start justify-between gap-4 p-5 pb-2">
         <h2 id={titleId} className="text-xl">
