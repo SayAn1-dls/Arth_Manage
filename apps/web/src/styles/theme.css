@@ -1,13 +1,19 @@
-/* Maps brand tokens onto Tailwind utilities (bg-paper, text-graphite, font-display, rounded-card …). */
+/*
+ * Maps brand tokens onto Tailwind utilities (bg-paper, text-graphite, font-display, rounded-card …).
+ * Dark theme: utility names keep their roles, not their light-theme colours — paper = page, white = card
+ * surface, blush = tinted panel, graphite = body text, ink = strongest text, on-ember = text on Ember.
+ */
 @theme inline {
   --color-ember: var(--ak-ember);
-  --color-paper: var(--ak-paper);
-  --color-graphite: var(--ak-graphite);
-  --color-ink: var(--ak-ink);
+  --color-paper: var(--ak-page);
+  --color-graphite: var(--ak-body);
+  --color-ink: var(--ak-strong);
+  --color-on-ember: var(--ak-on-ember);
+  --color-cream: var(--ak-paper);
   --color-sunrise: var(--ak-sunrise);
-  --color-blush: var(--ak-blush);
+  --color-blush: var(--ak-surface-tint);
   --color-peach: var(--ak-peach);
-  --color-white: var(--ak-white);
+  --color-white: var(--ak-surface);
   --color-line: var(--ak-line);
   --color-line-strong: var(--ak-line-strong);
 
@@ -35,4 +41,5 @@
   --max-width-form: var(--ak-width-form);
   --max-width-measure: var(--ak-measure);
   --background-image-brand-gradient: var(--ak-gradient);
+  --background-image-glow: var(--ak-glow);
 }

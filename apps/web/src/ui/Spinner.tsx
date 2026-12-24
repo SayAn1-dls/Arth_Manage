@@ -12,5 +12,5 @@ export function Spinner({ label = 'Loading' }: { label?: string }) {
 
 /** Placeholder block while content loads. Decorative; announce loading via Spinner or aria-busy. */
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden className={cn('animate-pulse rounded-card bg-peach/50', className)} />;
+  return <div aria-hidden className={cn('animate-pulse rounded-card bg-blush', className)} />;
 }

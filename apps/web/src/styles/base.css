@@ -10,13 +10,15 @@
 
 @layer base {
   html {
-    background: var(--ak-paper);
+    color-scheme: dark;
+    background: var(--ak-page);
     -webkit-text-size-adjust: 100%;
   }
   body {
     margin: 0;
-    background: var(--ak-paper); /* Paper, not white, is the page */
-    color: var(--ak-graphite); /* Graphite is body text; Ink is for headlines */
+    background: var(--ak-glow), var(--ak-page); /* Ink-first page with a soft Ember glow */
+    background-attachment: fixed;
+    color: var(--ak-body); /* muted Paper is body text; full Paper is for headlines */
     font-family: var(--ak-text);
     font-size: 1rem;
     line-height: var(--ak-leading-body);
@@ -27,7 +29,7 @@
   h3,
   h4 {
     font-family: var(--ak-display);
-    color: var(--ak-ink);
+    color: var(--ak-strong);
     margin: 0;
   }
   h1 {
@@ -52,7 +54,7 @@
     max-width: var(--ak-measure);
   }
   a {
-    color: var(--ak-ink);
+    color: var(--ak-strong);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -68,8 +70,9 @@
     outline: var(--ak-focus-ring);
     outline-offset: var(--ak-focus-offset);
   }
-  .on-dark :focus-visible {
-    outline-color: var(--ak-paper);
+  ::selection {
+    background: var(--ak-ember);
+    color: var(--ak-on-ember);
   }
   @media (prefers-reduced-motion: reduce) {
     * {
@@ -79,18 +82,18 @@
   }
 }
 
-/* Progress bars use the brand: an Ember fill on a Blush track, with a thin Graphite outline so the track is visible on White. */
+/* Progress bars use the brand: an Ember fill on a tinted track, with a thin line so the track is visible on surfaces. */
 progress {
   appearance: none;
   height: 0.75rem;
-  border: 1px solid var(--ak-graphite);
+  border: 1px solid var(--ak-line-strong);
   border-radius: 999px;
   overflow: hidden;
-  background: var(--ak-blush);
+  background: var(--ak-surface-tint);
   accent-color: var(--ak-ember);
 }
 progress::-webkit-progress-bar {
-  background: var(--ak-blush);
+  background: var(--ak-surface-tint);
 }
 progress::-webkit-progress-value {
   background: var(--ak-ember);
@@ -144,6 +147,6 @@ progress::-moz-progress-bar {
     grid-column: 1;
     grid-row: 1 / span 6;
     font-weight: 700;
-    color: var(--ak-ink);
+    color: var(--ak-strong);
   }
 }

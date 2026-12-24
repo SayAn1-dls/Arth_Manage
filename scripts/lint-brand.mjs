@@ -25,8 +25,9 @@ const rules = [
     re: /bg-ember[^"'`]*text-white|text-white[^"'`]*bg-ember/,
   },
   {
-    name: 'Ember as ordinary text colour (use Ink/Graphite; Ember is fill-only)',
-    re: /(?<![\w-])text-ember\b/,
+    // dark theme: `ink` is Paper-coloured, so on an Ember fill it would be Paper on Ember (2.69:1)
+    name: 'text-ink on Ember fails contrast in the dark theme (use text-on-ember)',
+    re: /bg-ember[^"'`]*(?<![\w-])text-ink\b|(?<![\w-])text-ink\b[^"'`]*bg-ember/,
   },
   {
     name: 'Tailwind default palette (use brand tokens)',

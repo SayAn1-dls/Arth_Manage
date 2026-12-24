@@ -1,9 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('foundation smoke', () => {
-  test('home page renders on Paper with brand typography and a healthy API', async ({ page }) => {
+  test('home page renders on the dark Ink page with brand typography and a healthy API', async ({
+    page,
+  }) => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('hackathon');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Build.');
     await expect(page.getByText('API and database are up')).toBeVisible();
 
     const facts = await page.evaluate(() => {
@@ -14,7 +16,7 @@ test.describe('foundation smoke', () => {
         weight: h1.fontWeight,
       };
     });
-    expect(facts.bg).toBe('rgb(255, 243, 237)'); // Paper
+    expect(facts.bg).toBe('rgb(0, 0, 0)'); // dark theme page
     expect(facts.font).toContain('Bricolage Grotesque');
     expect(facts.weight).toBe('800');
   });
