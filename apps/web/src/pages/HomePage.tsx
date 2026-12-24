@@ -67,12 +67,39 @@ const LEADERS = [
   ['Pivot Table', 81.4],
 ] as const;
 
-/** Illustrative product preview (demo data), hidden from assistive tech. */
+/**
+ * Illustrative product preview (demo data), hidden from assistive tech. The cards sit in normal rows, so they
+ * never cover each other whatever the column width; the tilt and depth are decoration only.
+ */
 function HeroVisual() {
   return (
-    <div aria-hidden className="relative hidden h-[38rem] [perspective:1400px] lg:block">
-      <div className="absolute inset-0 [transform:rotateY(-12deg)_rotateX(6deg)] [transform-style:preserve-3d]">
-        <div className={`${glass} absolute top-20 left-[6%] w-[88%] p-6`}>
+    <div aria-hidden className="hidden min-w-0 [perspective:1400px] lg:block">
+      <div className="flex flex-col gap-5 [transform:rotateY(-12deg)_rotateX(6deg)] [transform-style:preserve-3d]">
+        <div className="flex items-end justify-between gap-4">
+          <div
+            className={`${glass} flex items-center gap-3 px-4 py-3 whitespace-nowrap [transform:translateZ(40px)]`}
+          >
+            <span className="grid size-6 place-items-center rounded-full bg-ember text-on-ember">
+              <Check className="size-3.5" strokeWidth={3} />
+            </span>
+            <span className="text-sm font-semibold text-ink">
+              <span className="block">New team registered</span>
+              <span className="block font-normal text-graphite">Byte Club</span>
+            </span>
+          </div>
+          <div
+            className={`${glass} shrink-0 px-5 py-4 whitespace-nowrap [transform:translateZ(40px)]`}
+          >
+            <span className="block text-[0.72rem] tracking-[0.14em] text-graphite uppercase">
+              Submissions close in
+            </span>
+            <span className="font-display text-3xl font-extrabold text-ink tabular-nums">
+              <PreviewClock />
+            </span>
+          </div>
+        </div>
+
+        <div className={`${glass} p-6`}>
           <div className="mb-5 flex items-center gap-3 text-sm">
             <span className="inline-flex items-center gap-1.5 rounded-pill bg-ember px-2.5 py-0.5 text-[0.7rem] font-bold tracking-widest text-on-ember uppercase">
               <i className="size-1.5 animate-pulse rounded-full bg-on-ember" /> Live
@@ -102,85 +129,66 @@ function HeroVisual() {
           </ol>
         </div>
 
-        <div className={`${glass} absolute top-0 right-0 px-6 py-4 [transform:translateZ(60px)]`}>
-          <span className="block text-[0.72rem] tracking-[0.14em] text-graphite uppercase">
-            Submissions close in
-          </span>
-          <span className="font-display text-4xl font-extrabold text-ink tabular-nums">
-            <PreviewClock />
-          </span>
-        </div>
-
-        <div
-          className={`${glass} absolute top-6 left-0 flex items-center gap-3 rounded-pill px-4 py-2.5 [transform:translateZ(90px)]`}
-        >
-          <span className="grid size-6 place-items-center rounded-full bg-ember text-on-ember">
-            <Check className="size-3.5" strokeWidth={3} />
-          </span>
-          <span className="text-sm font-semibold text-ink">New team registered · Byte Club</span>
-        </div>
-
-        <div
-          className={`${glass} absolute bottom-6 left-[6%] flex items-center gap-4 p-5 [transform:translateZ(40px)]`}
-        >
-          <svg viewBox="0 0 64 64" className="size-16 -rotate-90">
-            <circle
-              cx="32"
-              cy="32"
-              r="27"
-              fill="none"
-              strokeWidth="6"
-              className="stroke-cream/10"
-            />
-            <circle
-              cx="32"
-              cy="32"
-              r="27"
-              fill="none"
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeDasharray="170"
-              strokeDashoffset="22"
-              className="stroke-ember"
-            />
-          </svg>
-          <div>
-            <span className="block text-[0.72rem] tracking-[0.14em] text-graphite uppercase">
-              Judge score
-            </span>
-            <span className="font-display text-3xl font-extrabold text-ink">
-              8.7<small className="text-base text-graphite">/10</small>
-            </span>
-            <span className="mt-1 flex gap-1.5">
-              {['Impact', 'Execution'].map((c) => (
-                <i
-                  key={c}
-                  className="rounded-pill border border-line-strong px-2 py-px text-[0.68rem] text-graphite not-italic"
-                >
-                  {c}
-                </i>
-              ))}
-            </span>
+        <div className="flex items-stretch gap-4">
+          <div
+            className={`${glass} flex shrink-0 items-center gap-3 p-4 [transform:translateZ(40px)]`}
+          >
+            <svg viewBox="0 0 64 64" className="size-14 shrink-0 -rotate-90">
+              <circle
+                cx="32"
+                cy="32"
+                r="27"
+                fill="none"
+                strokeWidth="6"
+                className="stroke-cream/10"
+              />
+              <circle
+                cx="32"
+                cy="32"
+                r="27"
+                fill="none"
+                strokeWidth="6"
+                strokeLinecap="round"
+                strokeDasharray="170"
+                strokeDashoffset="22"
+                className="stroke-ember"
+              />
+            </svg>
+            <div>
+              <span className="block text-[0.72rem] tracking-[0.14em] text-graphite uppercase">
+                Judge score
+              </span>
+              <span className="font-display text-3xl font-extrabold text-ink">
+                8.7<small className="text-base text-graphite">/10</small>
+              </span>
+              <span className="mt-1 flex gap-1.5">
+                {['Impact', 'Execution'].map((c) => (
+                  <i
+                    key={c}
+                    className="rounded-pill border border-line-strong px-2 py-px text-[0.68rem] text-graphite not-italic"
+                  >
+                    {c}
+                  </i>
+                ))}
+              </span>
+            </div>
           </div>
-        </div>
-
-        <div
-          className={`${glass} absolute right-[2%] bottom-0 w-60 p-5 [transform:translateZ(70px)]`}
-        >
-          <span className="block text-[0.72rem] tracking-[0.14em] text-graphite uppercase">
-            Submissions
-          </span>
-          <span className="font-display text-5xl font-extrabold text-ink">
-            128 <small className="text-sm font-semibold text-success-fg">+12 today</small>
-          </span>
-          <svg viewBox="0 0 120 36" className="mt-2 h-9 w-full">
-            <path
-              d="M0 30 L15 27 L30 28 L45 20 L60 22 L75 14 L90 15 L105 7 L120 4"
-              fill="none"
-              strokeWidth="2.5"
-              className="stroke-ember"
-            />
-          </svg>
+          <div className={`${glass} min-w-0 flex-1 p-4 [transform:translateZ(40px)]`}>
+            <span className="block text-[0.72rem] tracking-[0.14em] text-graphite uppercase">
+              Submissions
+            </span>
+            <span className="font-display text-4xl font-extrabold whitespace-nowrap text-ink">
+              128 <small className="text-sm font-semibold text-success-fg">+12 today</small>
+            </span>
+            <svg viewBox="0 0 120 36" className="mt-2 h-9 w-full">
+              <path
+                d="M0 30 L15 27 L30 28 L45 20 L60 22 L75 14 L90 15 L105 7 L120 4"
+                fill="none"
+                strokeWidth="2.5"
+                className="stroke-ember"
+              />
+            </svg>
+          </div>
         </div>
       </div>
     </div>
