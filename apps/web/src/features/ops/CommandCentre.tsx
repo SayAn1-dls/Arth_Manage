@@ -183,10 +183,10 @@ function Body({
         <li>
           <Link
             to={`${base}/area/configuration`}
-            className="flex h-full flex-wrap items-center gap-x-4 gap-y-2 rounded-[14px] border border-line/60 bg-white p-4 text-ink no-underline shadow-card transition-colors hover:border-ember/50 sm:flex-nowrap sm:p-5"
+            className="flex h-full flex-wrap items-center gap-x-4 gap-y-2 rounded-card border border-line bg-white p-4 text-ink no-underline shadow-card transition-colors hover:border-ember/50 sm:flex-nowrap sm:p-5"
           >
             <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ember">
-              <CheckCircle2 aria-hidden className="size-7 text-ink" />
+              <CheckCircle2 aria-hidden className="size-7 text-on-ember" />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block font-display text-3xl font-extrabold">
@@ -263,7 +263,7 @@ function Metric({
     <li>
       <Link
         to={to}
-        className="flex h-full flex-wrap items-center gap-x-4 gap-y-2 rounded-[14px] border border-line/60 bg-white p-4 text-ink no-underline shadow-card transition-colors hover:border-ember/50 sm:flex-nowrap sm:p-5"
+        className="flex h-full flex-wrap items-center gap-x-4 gap-y-2 rounded-card border border-line bg-white p-4 text-ink no-underline shadow-card transition-colors hover:border-ember/50 sm:flex-nowrap sm:p-5"
       >
         <span className="shrink-0">{icon}</span>
         <span className="min-w-0 flex-1">
@@ -317,7 +317,7 @@ function RegistrationOverview({
               onClick={() => setRange(r.key)}
               className={cn(
                 'min-h-9 cursor-pointer rounded-pill px-4 text-sm font-semibold',
-                range === r.key ? 'bg-ember text-ink' : 'text-graphite hover:text-ink',
+                range === r.key ? 'bg-ember text-on-ember' : 'text-graphite hover:text-ink',
               )}
             >
               {r.label}
@@ -372,7 +372,7 @@ function QuickAccess({ base }: { base: string }) {
           <li key={t.label}>
             <Link
               to={t.to}
-              className="flex h-full min-h-28 flex-col items-center justify-center gap-3 rounded-card border border-line/70 bg-paper/40 p-3 text-center font-semibold text-ink no-underline transition-colors hover:border-ember/50 hover:bg-blush/50"
+              className="flex h-full min-h-28 flex-col items-center justify-center gap-3 rounded-card border border-line bg-paper/40 p-3 text-center font-semibold text-ink no-underline transition-colors hover:border-ember/50 hover:bg-blush/50"
             >
               <t.icon aria-hidden className="size-8 stroke-ember" />
               {t.label}
@@ -397,7 +397,7 @@ function AttentionRequired({ life, base }: { life: DashboardLifecycle | null; ba
     return (
       <section
         aria-labelledby="attention-h"
-        className="flex items-center gap-4 rounded-[14px] bg-success-bg p-6"
+        className="flex items-center gap-4 rounded-card bg-success-bg p-6"
       >
         <CheckCircle2 aria-hidden className="size-10 shrink-0 text-success-fg" />
         <div>
@@ -413,10 +413,10 @@ function AttentionRequired({ life, base }: { life: DashboardLifecycle | null; ba
   const severity = (t: string) =>
     t === 'error' ? 'Urgent' : t === 'warning' ? 'Action needed' : 'For information';
   return (
-    <section aria-labelledby="attention-h" className="rounded-[14px] bg-blush p-5 sm:p-6">
+    <section aria-labelledby="attention-h" className="rounded-card bg-blush p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-4">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ember">
-          <CircleAlert aria-hidden className="size-7 text-ink" />
+          <CircleAlert aria-hidden className="size-7 text-on-ember" />
         </span>
         <div className="min-w-0 flex-1 basis-48">
           <h3 id="attention-h" className="text-xl">

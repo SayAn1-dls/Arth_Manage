@@ -303,7 +303,7 @@ export function TopBar({
               <span className="flex items-center gap-2">
                 <span
                   aria-hidden
-                  className="flex size-9 items-center justify-center rounded-full bg-peach font-bold text-ink"
+                  className="flex size-9 items-center justify-center rounded-full bg-ember font-bold text-on-ember"
                 >
                   {first.slice(0, 1).toUpperCase()}
                 </span>

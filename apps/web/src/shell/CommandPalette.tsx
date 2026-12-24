@@ -166,7 +166,7 @@ export function CommandPalette({
       aria-label="Search"
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="mx-auto mt-[10vh] w-[min(40rem,calc(100vw-2rem))] rounded-card bg-white p-0 text-graphite shadow-card backdrop:bg-graphite/40"
+      className="mx-auto mt-[10vh] w-[min(40rem,calc(100vw-2rem))] rounded-card bg-white p-0 text-graphite shadow-card backdrop:bg-black/70 backdrop:backdrop-blur-sm"
     >
       <div className="flex items-center gap-3 border-b border-line px-4">
         <Search aria-hidden className="size-5 shrink-0" />

@@ -193,7 +193,7 @@ export function WorkspacePage({ section }: { section: string }) {
           actions={
             <a
               href={`/api/v1${base}/report.pdf`}
-              className="inline-flex min-h-11 items-center self-start rounded-pill bg-ember px-5 font-bold text-ink no-underline"
+              className="inline-flex min-h-11 items-center self-start rounded-pill bg-ember px-5 font-bold text-on-ember no-underline"
             >
               Download the impact report (PDF)
             </a>
@@ -542,7 +542,7 @@ export function WorkspacePage({ section }: { section: string }) {
             submissions, check-ins, and feedback counts.
           </p>
           <a
-            className="inline-block rounded-pill bg-ember px-5 py-3 font-bold text-ink"
+            className="inline-block rounded-pill bg-ember px-5 py-3 font-bold text-on-ember"
             href={`/api/v1${base}/report.pdf`}
           >
             Download impact report PDF

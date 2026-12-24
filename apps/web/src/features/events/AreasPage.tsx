@@ -285,9 +285,9 @@ function TaskCard({
       to={to}
       aria-label={`${entry.label}${status ? `, ${status}` : ''}`}
       className={cn(
-        'group flex h-full flex-col gap-3 rounded-[14px] border bg-white text-graphite no-underline shadow-card transition-colors hover:border-ember/60',
+        'group flex h-full flex-col gap-3 rounded-card border bg-white text-graphite no-underline shadow-card transition-colors hover:border-ember/60',
         featured ? 'p-5 sm:p-6' : 'p-4 sm:p-5',
-        urgent ? 'border-error-fg/60' : 'border-line/60',
+        urgent ? 'border-error-fg/60' : 'border-line',
       )}
     >
       <span className="flex items-start gap-3">
@@ -482,7 +482,7 @@ function SetupChecklist({ d, base }: { d: Dashboard | undefined; base: string })
   return (
     <section
       aria-labelledby="checklist-h"
-      className="rounded-[14px] border border-line/60 bg-white p-5 shadow-card sm:p-6"
+      className="rounded-card border border-line bg-white p-5 shadow-card sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 id="checklist-h" className="text-xl">
@@ -570,7 +570,7 @@ export function DivisionPage() {
   return (
     <div className="@container flex flex-col gap-6">
       <header className="flex flex-wrap items-start gap-4">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-[14px] bg-blush">
+        <span className="flex size-12 shrink-0 items-center justify-center rounded-card bg-blush">
           <Icon aria-hidden className="size-6 stroke-ember" />
         </span>
         <div className="min-w-0 flex-1">
@@ -588,7 +588,7 @@ export function DivisionPage() {
         stats.length > 0 && (
           <ul
             aria-label={`${group.label} at a glance`}
-            className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-x-6 gap-y-4 rounded-[14px] border border-line/60 bg-white px-5 py-4 shadow-card sm:px-6"
+            className="grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-x-6 gap-y-4 rounded-card border border-line bg-white px-5 py-4 shadow-card sm:px-6"
           >
             {stats.map((s) => (
               <Stat key={s.label} {...s} />
@@ -598,7 +598,7 @@ export function DivisionPage() {
       )}
 
       {attention.length > 0 && (
-        <section aria-labelledby="here-h" className="rounded-[14px] bg-blush p-5 sm:p-6">
+        <section aria-labelledby="here-h" className="rounded-card bg-blush p-5 sm:p-6">
           <h3 id="here-h" className="flex items-center gap-2 text-xl">
             <CircleAlert aria-hidden className="size-6 stroke-ember" /> Needs attention
           </h3>
@@ -677,7 +677,7 @@ export function DivisionPage() {
             aria-expanded={moreOpen}
             aria-controls="advanced-list"
             onClick={() => setMoreOpen((o) => !o)}
-            className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-[14px] border border-line/60 bg-white/60 px-5 text-left"
+            className="flex min-h-11 w-full cursor-pointer items-center justify-between gap-3 rounded-card border border-line bg-white/60 px-5 text-left"
           >
             <span>
               <span className="font-bold text-ink">Advanced tools</span>{' '}
@@ -730,7 +730,7 @@ export function AreasPage() {
               <li key={g.id}>
                 <Link
                   to={g.id === 'command' ? base : `${base}/area/${g.id}`}
-                  className="flex h-full flex-col gap-2 rounded-[14px] border border-line/60 bg-white p-5 text-graphite no-underline shadow-card hover:border-ember/60"
+                  className="flex h-full flex-col gap-2 rounded-card border border-line bg-white p-5 text-graphite no-underline shadow-card hover:border-ember/60"
                 >
                   <span className="flex items-center gap-3">
                     <Icon aria-hidden className="size-6 stroke-ember" />

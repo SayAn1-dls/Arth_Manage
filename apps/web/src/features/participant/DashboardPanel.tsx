@@ -189,10 +189,10 @@ export function ParticipantPanel({ mine }: { mine: MyEvent }) {
 
       <section
         aria-labelledby="next-h"
-        className="flex flex-wrap items-center gap-4 rounded-[14px] bg-blush p-5 sm:p-6"
+        className="flex flex-wrap items-center gap-4 rounded-card bg-blush p-5 sm:p-6"
       >
         <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ember">
-          <ArrowRight aria-hidden className="size-6 stroke-ink" />
+          <ArrowRight aria-hidden className="size-6 stroke-on-ember" />
         </span>
         <div className="min-w-0 flex-1 basis-64">
           <p className="text-xs font-bold tracking-eyebrow text-graphite uppercase">
@@ -206,7 +206,7 @@ export function ParticipantPanel({ mine }: { mine: MyEvent }) {
         {next.to && (
           <Link
             to={next.to}
-            className="inline-flex min-h-12 items-center gap-2 rounded-pill bg-ember px-6 font-bold text-ink no-underline hover:brightness-95"
+            className="inline-flex min-h-12 items-center gap-2 rounded-pill bg-ember px-6 font-bold text-on-ember no-underline hover:brightness-95"
           >
             {next.action} <ArrowRight aria-hidden className="size-4" />
           </Link>
@@ -219,7 +219,7 @@ export function ParticipantPanel({ mine }: { mine: MyEvent }) {
             <li key={r.id}>
               <Link
                 to={`${base}/submission/${r.id}`}
-                className="flex h-full items-center gap-4 rounded-[14px] border border-line/60 bg-white p-5 text-ink no-underline shadow-card hover:border-ember/60"
+                className="flex h-full items-center gap-4 rounded-card border border-line bg-white p-5 text-ink no-underline shadow-card hover:border-ember/60"
               >
                 <CalendarClock aria-hidden className="size-9 shrink-0 stroke-ember" />
                 <span className="min-w-0">
@@ -240,7 +240,7 @@ export function ParticipantPanel({ mine }: { mine: MyEvent }) {
       )}
 
       <div className="grid gap-4 md:grid-cols-2">
-        <Card className="rounded-[14px] border border-line/60">
+        <Card className="rounded-card border border-line">
           <h3>Team</h3>
           {t ? (
             <>
@@ -272,7 +272,7 @@ export function ParticipantPanel({ mine }: { mine: MyEvent }) {
           )}
         </Card>
 
-        <Card className="rounded-[14px] border border-line/60">
+        <Card className="rounded-card border border-line">
           <h3>Submissions</h3>
           {(rounds.data?.length ?? 0) === 0 && (
             <p className="mt-2">No rounds have been announced yet.</p>
@@ -316,7 +316,7 @@ export function ParticipantPanel({ mine }: { mine: MyEvent }) {
           </ul>
         </Card>
 
-        <Card className="rounded-[14px] border border-line/60">
+        <Card className="rounded-card border border-line">
           <div className="flex items-center justify-between gap-2">
             <h3>Announcements</h3>
             <Link to={`${base}/updates`} className="text-sm">
@@ -338,7 +338,7 @@ export function ParticipantPanel({ mine }: { mine: MyEvent }) {
         </Card>
 
         {(published.length > 0 || certs.length > 0) && (
-          <Card className="rounded-[14px] border border-line/60">
+          <Card className="rounded-card border border-line">
             <h3>Results &amp; certificates</h3>
             {published.map((p) => (
               <p key={p.roundId} className="mt-2">

@@ -103,7 +103,7 @@ export function DesignGalleryPage() {
           <div className="grid place-items-center rounded-card bg-ember p-6">
             <Logo surface="ember" width={140} />
           </div>
-          <div className="grid place-items-center rounded-card bg-ink p-6">
+          <div className="grid place-items-center rounded-card bg-black p-6">
             <Logo surface="ink" width={140} />
           </div>
         </div>

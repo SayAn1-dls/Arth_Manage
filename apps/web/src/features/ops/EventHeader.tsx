@@ -14,10 +14,7 @@ export function Panel({
 }: { children: ReactNode; className?: string } & HTMLAttributes<HTMLElement>) {
   return (
     <section
-      className={cn(
-        'rounded-[14px] border border-line/60 bg-white p-5 shadow-card sm:p-6',
-        className,
-      )}
+      className={cn('rounded-card border border-line bg-white p-5 shadow-card sm:p-6', className)}
       {...rest}
     >
       {children}

@@ -97,15 +97,15 @@ export function StaffPanel({ mine }: { mine: MyEvent }) {
             key={x.label}
             to={x.to}
             className={cn(
-              'flex min-h-20 items-center justify-center gap-3 rounded-[14px] px-4 text-center text-lg font-bold text-ink no-underline',
+              'flex min-h-20 items-center justify-center gap-3 rounded-card px-4 text-center text-lg font-bold no-underline',
               x.primary
-                ? 'bg-ember hover:brightness-95'
-                : 'border border-line/60 bg-white shadow-card hover:border-ember/60',
+                ? 'bg-ember text-on-ember hover:brightness-95'
+                : 'border border-line bg-white text-ink shadow-card hover:border-ember/60',
             )}
           >
             <x.icon
               aria-hidden
-              className={cn('size-6', x.primary ? 'stroke-ink' : 'stroke-ember')}
+              className={cn('size-6', x.primary ? 'stroke-on-ember' : 'stroke-ember')}
             />
             {x.label}
           </Link>
@@ -114,7 +114,7 @@ export function StaffPanel({ mine }: { mine: MyEvent }) {
       <div className="grid gap-4 lg:grid-cols-2">
         <section
           aria-labelledby="checkin-progress-h"
-          className="rounded-[14px] border border-line/60 bg-white p-5 shadow-card sm:p-6"
+          className="rounded-card border border-line bg-white p-5 shadow-card sm:p-6"
         >
           <h3 id="checkin-progress-h" className="text-xl">
             Check-in progress
@@ -152,7 +152,7 @@ export function StaffPanel({ mine }: { mine: MyEvent }) {
         </section>
         <section
           aria-labelledby="staff-tasks-h"
-          className="rounded-[14px] border border-line/60 bg-white p-5 shadow-card sm:p-6"
+          className="rounded-card border border-line bg-white p-5 shadow-card sm:p-6"
         >
           {q.isPending ? (
             <Skeleton className="h-16" />

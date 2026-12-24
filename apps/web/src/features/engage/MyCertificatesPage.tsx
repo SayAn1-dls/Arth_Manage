@@ -74,7 +74,7 @@ export function MyCertificatesPage() {
             {c.downloadable && (
               <a
                 href={`/api/v1/events/${mine.eventId}/certificates/${c.id}/pdf`}
-                className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-ember bg-ember px-5 font-bold text-ink no-underline hover:brightness-95"
+                className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-ember bg-ember px-5 font-bold text-on-ember no-underline hover:brightness-95"
               >
                 <Download aria-hidden className="size-4" /> Download PDF
               </a>

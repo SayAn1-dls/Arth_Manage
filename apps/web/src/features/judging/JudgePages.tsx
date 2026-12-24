@@ -91,7 +91,7 @@ export function JudgeHome({ mine }: { mine: MyEvent }) {
       </>
     );
     const cls =
-      'flex h-full items-center gap-4 rounded-[14px] border border-line/60 bg-white p-5 text-graphite no-underline shadow-card';
+      'flex h-full items-center gap-4 rounded-card border border-line bg-white p-5 text-graphite no-underline shadow-card';
     return to ? (
       <Link to={to} className={`${cls} hover:border-ember/60`}>
         {body}
@@ -124,10 +124,10 @@ export function JudgeHome({ mine }: { mine: MyEvent }) {
       {openRound && (
         <section
           aria-labelledby="judge-next-h"
-          className="flex flex-wrap items-center gap-4 rounded-[14px] bg-blush p-5 sm:p-6"
+          className="flex flex-wrap items-center gap-4 rounded-card bg-blush p-5 sm:p-6"
         >
           <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-ember">
-            <ClipboardList aria-hidden className="size-6 stroke-ink" />
+            <ClipboardList aria-hidden className="size-6 stroke-on-ember" />
           </span>
           <div className="min-w-0 flex-1 basis-64">
             <p className="text-xs font-bold tracking-eyebrow text-graphite uppercase">
@@ -143,7 +143,7 @@ export function JudgeHome({ mine }: { mine: MyEvent }) {
           </div>
           <Link
             to={`${base}/judge/${openRound.roundId}`}
-            className="inline-flex min-h-12 items-center rounded-pill bg-ember px-6 font-bold text-ink no-underline hover:brightness-95"
+            className="inline-flex min-h-12 items-center rounded-pill bg-ember px-6 font-bold text-on-ember no-underline hover:brightness-95"
           >
             Continue judging
           </Link>
@@ -211,7 +211,7 @@ export function JudgeHome({ mine }: { mine: MyEvent }) {
             <li key={t.label}>
               <Link
                 to={t.to}
-                className="flex h-full min-h-24 flex-col items-center justify-center gap-2 rounded-card border border-line/70 bg-white p-3 text-center font-semibold text-ink no-underline hover:border-ember/50 hover:bg-blush/50"
+                className="flex h-full min-h-24 flex-col items-center justify-center gap-2 rounded-card border border-line bg-white p-3 text-center font-semibold text-ink no-underline hover:border-ember/50 hover:bg-blush/50"
               >
                 <t.icon aria-hidden className="size-7 stroke-ember" />
                 {t.label}
@@ -245,7 +245,7 @@ export function JudgeRoundsPanel({ mine }: { mine: MyEvent }) {
         const left = Math.max(r.toEvaluate - r.submitted, 0);
         const passed = r.judgingDeadline !== null && +new Date(r.judgingDeadline) <= now;
         return (
-          <Card key={r.roundId} className="rounded-[14px] border border-line/60">
+          <Card key={r.roundId} className="rounded-card border border-line">
             <div className="flex flex-wrap items-center gap-2">
               <h3>{r.name}</h3>
               <Badge tone={roundTone[r.judgingStatus]}>{roundLabel[r.judgingStatus]}</Badge>
@@ -300,7 +300,7 @@ export function JudgeRoundsPanel({ mine }: { mine: MyEvent }) {
             )}
             <Link
               to={`/events/${mine.eventId}/judge/${r.roundId}`}
-              className="mt-3 inline-flex min-h-11 items-center rounded-pill bg-ember px-5 font-bold text-ink no-underline"
+              className="mt-3 inline-flex min-h-11 items-center rounded-pill bg-ember px-5 font-bold text-on-ember no-underline"
             >
               {r.judgingStatus === 'OPEN' && left > 0 ? 'Continue judging' : 'Open my teams'}
             </Link>

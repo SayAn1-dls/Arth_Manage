@@ -107,7 +107,7 @@ export function NavDrawer({
       aria-label="Navigation"
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-0 h-dvh max-h-dvh w-[min(22rem,88vw)] bg-paper p-0 text-graphite backdrop:bg-graphite/40"
+      className="m-0 h-dvh max-h-dvh w-[min(22rem,88vw)] bg-paper p-0 text-graphite backdrop:bg-black/70 backdrop:backdrop-blur-sm"
     >
       <div className="flex h-20 items-center justify-between border-b border-line px-4">
         <Link to="/events" onClick={onClose} aria-label="Arthakram, my events">

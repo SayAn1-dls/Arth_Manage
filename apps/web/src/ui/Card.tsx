@@ -7,11 +7,14 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
   footerLabel?: ReactNode;
 }
 
-/** White panel on Paper, ~8px radius, optional Blush footer strip. */
+/** Dark surface card with a thin warm border and soft gradient, optional tinted footer strip. */
 export function Card({ footerLabel, className, children, ...rest }: CardProps) {
   return (
     <div
-      className={cn('flex flex-col overflow-hidden rounded-card bg-white shadow-card', className)}
+      className={cn(
+        'flex flex-col overflow-hidden rounded-card border border-line bg-white bg-gradient-to-br from-white to-paper shadow-card',
+        className,
+      )}
       {...rest}
     >
       <div className="flex-1 p-5 sm:p-6">{children}</div>

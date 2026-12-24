@@ -106,8 +106,10 @@ function FeedbackForm({ eventId, data }: { eventId: string; data: MyFeedback }) 
                 {[1, 2, 3, 4, 5].map((n) => (
                   <label
                     key={n}
-                    className={`flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-pill border px-4 font-bold text-ink has-[:focus-visible]:outline-2 ${
-                      answers[q.id] === n ? 'border-ink bg-ember' : 'border-line-strong bg-white'
+                    className={`flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-pill border px-4 font-bold has-[:focus-visible]:outline-2 ${
+                      answers[q.id] === n
+                        ? 'border-ink bg-ember text-on-ember'
+                        : 'border-line-strong bg-white text-ink'
                     }`}
                   >
                     <input
