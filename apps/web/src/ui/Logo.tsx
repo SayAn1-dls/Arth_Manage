@@ -1,4 +1,3 @@
-import defaultLogo from '../assets/logo/arthakram-logo-default.svg';
 import whiteLogo from '../assets/logo/arthakram-logo-white.svg';
 import onInkLogo from '../assets/logo/arthakram-logo-onink.svg';
 import feather from '../assets/logo/arthakram-feather.svg';
@@ -9,8 +8,9 @@ import { cn } from './cn.js';
 export type LogoSurface = 'paper' | 'white' | 'ember' | 'ink';
 
 const lockups: Record<LogoSurface, string> = {
-  paper: defaultLogo,
-  white: defaultLogo,
+  // dark theme: the page (paper role) and cards (white role) are near-black, so both use the on-Ink lockup
+  paper: onInkLogo,
+  white: onInkLogo,
   ember: whiteLogo, // wordmark and quill go white on Ember so the quill does not vanish
   ink: onInkLogo, // quill keeps its orange, wordmark white
 };

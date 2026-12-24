@@ -6,7 +6,7 @@ export type BadgeTone = 'brand' | 'success' | 'warning' | 'error' | 'info';
 
 const tones: Record<BadgeTone, { cls: string; icon: ReactNode }> = {
   // Brand pill: solid Ember, Ink text, uppercase (never white text on Ember).
-  brand: { cls: 'bg-ember text-ink', icon: null },
+  brand: { cls: 'bg-ember text-on-ember', icon: null },
   success: {
     cls: 'bg-success-bg text-success-fg border border-success-fg/30',
     icon: <CheckCircle2 aria-hidden className="size-3.5" />,
@@ -31,7 +31,7 @@ export function Badge({ tone = 'brand', children }: { tone?: BadgeTone; children
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-pill px-2.5 py-1 text-xs font-bold uppercase tracking-wider',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-pill px-2.5 py-1 text-xs font-bold uppercase tracking-wider',
         t.cls,
       )}
     >

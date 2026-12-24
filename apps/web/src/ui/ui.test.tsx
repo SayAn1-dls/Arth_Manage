@@ -18,11 +18,11 @@ describe('Button', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it('primary uses Ink on Ember, never white text', () => {
+  it('primary uses Ink (on-ember) text on Ember, never white text', () => {
     render(<Button>Go</Button>);
     const cls = screen.getByRole('button').className;
     expect(cls).toContain('bg-ember');
-    expect(cls).toContain('text-ink');
+    expect(cls).toContain('text-on-ember');
     expect(cls).not.toContain('text-white');
   });
 

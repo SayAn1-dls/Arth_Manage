@@ -17,7 +17,7 @@ export function AppShell() {
 
   return (
     <div className="min-h-dvh bg-paper">
-      <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-line bg-paper/70 backdrop-blur-xl">
         <div className="mx-auto flex max-w-content items-center justify-between gap-3 px-4 py-2.5 sm:px-8">
           <Link to="/events" aria-label="My events" className="shrink-0">
             <Logo width={132} className="hidden sm:block" />
@@ -27,7 +27,7 @@ export function AppShell() {
             <div className="flex items-center gap-2 rounded-pill border border-line bg-paper px-2.5 py-1">
               <span
                 aria-hidden
-                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ember text-xs font-bold text-ink"
+                className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ember text-xs font-bold text-on-ember"
               >
                 {initials}
               </span>

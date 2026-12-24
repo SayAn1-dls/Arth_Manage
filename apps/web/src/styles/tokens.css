@@ -18,19 +18,32 @@
   --ak-white: #ffffff; /* cards sitting on Paper, never the page */
   --ak-gradient: linear-gradient(180deg, #fc6f1c, #ff9557); /* top→bottom only */
 
-  /* Semantic statuses (DECISIONS D-10): always paired with an icon + text. Additive, never replace the palette. */
-  --status-success-fg: #1f5130;
-  --status-success-bg: #e6f2e6;
-  --status-warning-fg: #5c3a00;
-  --status-warning-bg: #fff0c4;
-  --status-error-fg: #8a1a12;
-  --status-error-bg: #fde4e0;
-  --status-info-fg: var(--ak-graphite);
-  --status-info-bg: var(--ak-blush);
+  /*
+   * Dark theme roles (docs/BRAND_IMPLEMENTATION.md §2a). The UI is Ink-first: black page, warm near-black
+   * surfaces, Paper headlines, a muted Paper for body text. theme.css maps the existing utility names onto
+   * these roles, so `bg-paper` is the page, `bg-white` a card, `text-ink` the strongest text.
+   */
+  --ak-page: #000000;
+  --ak-surface: #120d0a; /* cards and panels */
+  --ak-surface-tint: #1f140e; /* calm supporting panels, hover rows (the old Blush role) */
+  --ak-body: #cbbfb8; /* body text: 12.4:1 on page, 11.6:1 on surface */
+  --ak-strong: var(--ak-paper); /* headlines and emphasis */
+  --ak-on-ember: var(--ak-ink); /* text on Ember fills stays Ink (7.17:1) */
+  --ak-glow: radial-gradient(ellipse at 75% -10%, rgb(252 105 18 / 0.18), transparent 55%);
 
-  /* Neutral line colours stay warm by deriving from Graphite */
-  --ak-line: rgb(68 61 57 / 0.22);
-  --ak-line-strong: rgb(68 61 57 / 0.55);
+  /* Semantic statuses (DECISIONS D-10): always paired with an icon + text. Values tuned for dark surfaces, all ≥ 4.5:1. */
+  --status-success-fg: #9fe5bb;
+  --status-success-bg: #0f2318;
+  --status-warning-fg: #ffd27a;
+  --status-warning-bg: #2a1f08;
+  --status-error-fg: #ffb4ab;
+  --status-error-bg: #2d1210;
+  --status-info-fg: var(--ak-body);
+  --status-info-bg: var(--ak-surface-tint);
+
+  /* Neutral line colours stay warm by deriving from Paper */
+  --ak-line: rgb(255 243 237 / 0.12);
+  --ak-line-strong: rgb(255 243 237 / 0.3);
 
   /* Typography */
   --ak-display:
@@ -45,8 +58,8 @@
   --ak-leading-body: 1.6;
 
   /* Shape and layout */
-  --ak-radius-card: 8px;
-  --ak-radius-pill: 7px;
+  --ak-radius-card: 16px;
+  --ak-radius-pill: 999px;
   --ak-measure: 65ch;
   --ak-width-content: 72rem;
   --ak-width-form: 36rem;
@@ -63,9 +76,9 @@
   --ak-space-16: 4rem;
 
   /* Elevation: minimal, warm */
-  --ak-shadow-card: 0 1px 2px rgb(68 61 57 / 0.08), 0 4px 14px rgb(68 61 57 / 0.06);
+  --ak-shadow-card: 0 1px 2px rgb(0 0 0 / 0.6), 0 10px 30px rgb(0 0 0 / 0.45);
 
-  /* Focus: Ink ring that stays visible on Paper, White, Blush and Ember */
-  --ak-focus-ring: 3px solid var(--ak-ink);
+  /* Focus: Paper ring that stays visible on the page, surfaces and Ember */
+  --ak-focus-ring: 3px solid var(--ak-paper);
   --ak-focus-offset: 3px;
 }

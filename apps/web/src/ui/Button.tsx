@@ -12,8 +12,9 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 // Primary text is Ink on Ember (7.17:1). White on Ember fails contrast and is never used.
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-ember text-ink hover:brightness-95 active:brightness-90 border border-ember',
-  secondary: 'bg-white text-ink border border-line-strong hover:bg-blush',
+  primary:
+    'bg-ember text-on-ember border border-ember hover:shadow-[0_10px_40px_-6px_var(--ak-ember)] active:brightness-90',
+  secondary: 'bg-transparent text-ink border border-line-strong hover:bg-cream hover:text-on-ember',
   ghost: 'bg-transparent text-ink border border-transparent hover:bg-blush underline-offset-4',
   danger: 'bg-error-fg text-white border border-error-fg hover:brightness-110',
 };
@@ -35,7 +36,7 @@ export function Button({
       aria-busy={loading || undefined}
       className={cn(
         'inline-flex min-h-11 items-center justify-center gap-2 rounded-pill px-5 py-2',
-        'font-sans text-base font-bold transition-[filter,background-color] cursor-pointer',
+        'font-sans text-base font-bold transition-[filter,background-color,color,box-shadow] cursor-pointer',
         'disabled:cursor-not-allowed disabled:opacity-60',
         variants[variant],
         className,

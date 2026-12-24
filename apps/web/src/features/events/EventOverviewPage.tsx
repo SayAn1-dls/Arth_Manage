@@ -231,7 +231,7 @@ export function EventOverviewPage() {
                   </div>
                   <Link
                     to={urgentIssues.length > 0 ? `${base}/issues` : (firstIncomplete?.to ?? base)}
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-pill border border-ember bg-ember px-4 py-1.5 text-sm font-bold text-ink no-underline hover:brightness-95"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-pill border border-ember bg-ember px-4 py-1.5 text-sm font-bold text-on-ember no-underline hover:brightness-95"
                   >
                     Review <ArrowRight aria-hidden className="size-4" />
                   </Link>
@@ -246,7 +246,10 @@ export function EventOverviewPage() {
                   {steps.map((s) => (
                     <li key={s.label} className="flex items-center gap-2.5">
                       {s.done ? (
-                        <CheckCircle2 aria-label="Done" className="size-5 shrink-0 text-success-fg" />
+                        <CheckCircle2
+                          aria-label="Done"
+                          className="size-5 shrink-0 text-success-fg"
+                        />
                       ) : (
                         <Circle aria-label="To do" className="size-5 shrink-0 text-graphite" />
                       )}

@@ -29,7 +29,7 @@ export function MyEventsPage() {
         <h1 className="text-[2rem] sm:text-[2.5rem]">My events</h1>
         <Link
           to="/events/new"
-          className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-ember bg-ember px-5 py-2 font-bold text-ink no-underline hover:brightness-95"
+          className="inline-flex min-h-11 items-center gap-2 rounded-pill border border-ember bg-ember px-5 py-2 font-bold text-on-ember no-underline hover:brightness-95"
         >
           <Plus aria-hidden className="size-4" /> Create event
         </Link>

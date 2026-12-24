@@ -361,7 +361,7 @@ export function RegistrationFieldsCard({ eventId }: { eventId: string }) {
             </label>
             <textarea
               id="rf-options"
-              className="mt-1.5 min-h-24 w-full rounded-pill border border-line-strong bg-white px-3 py-2"
+              className="mt-1.5 min-h-24 w-full rounded-xl border border-line-strong bg-white px-3 py-2"
               value={options}
               onChange={(e) => setOptions(e.target.value)}
             />

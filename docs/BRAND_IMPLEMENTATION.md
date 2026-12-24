@@ -35,6 +35,28 @@ icon and text: `--status-success`, `--status-warning`, `--status-error`, `--stat
 background tint and a text colour verified ≥ 4.5:1 on its background. Values are chosen warm-compatible
 (no blue/purple theme); the info status uses Graphite rather than a new hue.
 
+## 2a. Dark theme (Ink-first)
+
+The product UI runs on a dark, Ink-first theme. The brand palette above is unchanged; only the role each
+utility plays is remapped in `tokens.css` / `theme.css`, so feature code keeps its class names:
+
+| Utility | Role | Value |
+|---|---|---|
+| `bg-paper` | Page | `--ak-page` `#000000` with a soft Ember glow |
+| `bg-white` | Card / panel surface | `--ak-surface` `#120D0A` |
+| `bg-blush` | Tinted panel, hover row, card footer | `--ak-surface-tint` `#1F140E` |
+| `text-graphite` | Body text | `--ak-body` `#CBBFB8` (12.4:1 on page) |
+| `text-ink` | Headlines, strongest text | `--ak-strong` = Paper |
+| `text-on-ember` | Text on Ember fills | Ink `#000000` (7.17:1) |
+| `text-cream` | Explicit Paper text | Paper |
+
+* Text on an Ember fill is always `text-on-ember`; `text-ink` on Ember would be Paper on Ember (2.69:1) and is
+  rejected by `npm run lint:brand`.
+* Ember as a text colour is allowed for display accents and eyebrows: Ember on Ink is 7.17:1.
+* Status tokens are re-tuned for dark surfaces (light foreground on deep tinted background), still ≥ 4.5:1.
+* The logo uses the on-Ink lockup (white wordmark, orange quill) on every surface.
+* Radii: cards 16px, pills fully rounded, form fields 12px.
+
 ## 3. Contrast rules (from the kit's measured table)
 
 | Pairing | Allowed for text |

@@ -868,7 +868,7 @@ export function WorkspacePage({ section }: { section: string }) {
             submissions, check-ins, and feedback counts.
           </p>
           <a
-            className="inline-block rounded-pill bg-ember px-5 py-3 font-bold text-ink"
+            className="inline-block rounded-pill bg-ember px-5 py-3 font-bold text-on-ember"
             href={`/api/v1${base}/report.pdf`}
           >
             Download impact report PDF
